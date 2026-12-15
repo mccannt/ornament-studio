@@ -13,6 +13,8 @@
 
 ## Editing
 
+Every design starts with James and the angled full-bed view. Reset design restores the default name. Reset view restores the camera without changing your lettering.
+
 Select the heart on a card to add a favourite. The gallery can also show recently opened designs. The gallery previews show the originals. Returning to an editor restores edits and undo history during the current session. The truck, bus, ferry and pub share lettering choices when you first switch to an unsaved design.
 
 Drag to rotate, scroll or pinch to zoom, and tap the dimensions to switch units. The half view is for inspection. Exports always include the full ornament. Select a part in the preview or change a swatch to edit its colour. PawPrints combines matching colours automatically. Other designs support explicit slot assignments.
@@ -33,4 +35,4 @@ Check the sliced preview, particularly narrow strokes, hanger connections and be
 
 Use Node.js 22 and npm. Run `npm ci` and `npm test`. Run `npm run build` to regenerate `docs/index.html` for GitHub Pages. The build includes the bundled font and dependency licences.
 
-The tests compare default STL bytes, 3MF mesh data and palettes with recorded SHA-256 digests and palette values in `baseline.json`. The baselines come from Tree Hauler 4cb95b8, Ribbon Pine d48e7b6 and PawPrints fcb716c. The suite also exercises custom designs, font support, bed constraints, colour handling and model-only exports. Generated test files stay in the ignored artifacts folder.
+The tests compare the original sample STL bytes, 3MF mesh data and palettes with recorded SHA-256 digests and palette values in `baseline.json`. The baselines come from Tree Hauler 4cb95b8, Ribbon Pine d48e7b6 and PawPrints fcb716c. The suite also exercises custom designs, font support, bed constraints, colour handling and model-only exports. Generated test files stay in the ignored artifacts folder.

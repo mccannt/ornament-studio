@@ -1,7 +1,7 @@
 import { profiles, defaults, colorProject } from './project'
 import { start, font, design, output, bySlot } from './model'
 import { gallery, opened, render, load, save, $ } from './gallery'
-import { designs, fromHauler } from './settings'
+import { designs, fromHauler, pawPreferences } from './settings'
 import { paint } from './draw'
 import catalog from './fonts'
 import {
@@ -365,7 +365,12 @@ function refresh() {
     $('bedStatus').classList.toggle('invalid', !!model.bedError)
     $('fitText').textContent = pine ? model.warn : ''
     $('notice').textContent = model.bedError || (pine && !model.loose.length ? '' : model.warn)
-    if (paw) save('paw.auto', { ...s, type: Object.hasOwn(catalog, s.type) ? s.type : initial.type })
+    if (paw)
+      save('paw.auto', {
+        ...s,
+        sampleVersion: 2,
+        type: Object.hasOwn(catalog, s.type) ? s.type : initial.type,
+      })
     if (model.bed) save('bed', bedSettings(s))
     $('export').disabled = !!model.bedError
     draw()
@@ -475,23 +480,19 @@ $('front').onclick = () => {
 }
 $('home').onclick = () => {
   drag = null
-  closeUp = pine
+  closeUp = false
   cut = false
   refresh()
   $('cut').setAttribute('aria-pressed', false)
   $('showBed').checked = true
-  x = pine ? 0.24 : defaultTilt
-  y = pine ? 0 : defaultYaw
+  x = defaultTilt
+  y = defaultYaw
   fitView()
 }
 $('home').setAttribute('aria-label', 'Reset view')
 $('showBed').onchange = draw
 $('bedView').onclick = () => {
   closeUp = !closeUp
-  if (pine) {
-    x = closeUp ? 0.24 : defaultTilt
-    y = closeUp ? 0 : defaultYaw
-  }
   fitView()
 }
 canvas.onwheel = (e) => {
@@ -750,7 +751,7 @@ function legacy(key) {
 }
 // On GitHub Pages these sites share an origin. Import only compatible preferences.
 function previous(d) {
-  if (d.id === 'paw') return load('paw.auto', null) || legacy('pawformWinter')
+  if (d.id === 'paw') return pawPreferences(load('paw.auto', null) || legacy('pawformWinter'))
   if (d.id === 'pine') return legacy('pinePrefs')
   return fromHauler(d, legacy('truckPrefs'))
 }
@@ -785,14 +786,13 @@ function route() {
   pine = next.id === 'pine'
   const session = sessions.get(next.id)
   const saved = load('prefs.' + next.id, null)
-  const old = saved ?? previous(next)
+  const old = paw ? previous(next) : (saved ?? previous(next))
   const prefs = Object.fromEntries(
     Object.entries(old || {}).filter(([key]) => Object.hasOwn(initial, key)),
   )
   const state = session?.s || {
     ...initial,
     ...prefs,
-    ...(paw ? load('paw.auto', {}) : {}),
     ...(!paw && !pine && !saved ? lastLettering : {}),
     vehicle: initial.vehicle,
   }

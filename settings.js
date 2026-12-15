@@ -11,12 +11,20 @@ export function bedSize(s) {
   return { width, depth }
 }
 
+const defaultName = 'James'
+
+// Older PawPrints versions automatically saved the sample name on first open.
+export function pawPreferences(saved) {
+  if (!saved || saved.sampleVersion || saved.name !== 'Blue') return saved
+  return { ...saved, name: defaultName }
+}
+
 const hauler = {
   vehicle: 'Truck',
   bed: 'standard',
   bedWidth: 220,
   bedDepth: 220,
-  name: 'James',
+  name: defaultName,
   mode: 'Name',
   mono: 'CLM',
   style: 'Classic',
@@ -50,7 +58,7 @@ const pine = {
   bedWidth: 220,
   bedDepth: 220,
   unit: 'mm',
-  name: 'Emma',
+  name: defaultName,
   mode: 'Name',
   mono: 'EML',
   style: 'Classic',
@@ -84,7 +92,7 @@ const paw = {
   bed: 'standard',
   bedWidth: 220,
   bedDepth: 220,
-  name: 'Blue',
+  name: defaultName,
   type: 'Mountains of Christmas',
   size: 100,
   bold: 0.1,

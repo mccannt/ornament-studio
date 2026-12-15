@@ -1,6 +1,6 @@
 import { colorProject } from './project'
 import { start, design, output, bySlot, font } from './model'
-import { designs, fromHauler } from './settings'
+import { designs, fromHauler, pawPreferences } from './settings'
 import catalog from './fonts'
 import { unzipSync, strFromU8 } from 'fflate'
 import fs from 'node:fs'
@@ -14,14 +14,19 @@ assert.equal(fonts.size, 46)
 fs.mkdirSync('artifacts', { recursive: true })
 for (const { id, defaults: s } of designs) {
   const draw = (options = {}, cut = false) => design({ ...s, ...options }, fonts, cut)
+  assert.equal(s.name, 'James')
   const m = draw()
+  assert(m.parts.some((p) => p.key === (id === 'paw' ? 'detail' : 'text')))
+  const original = id === 'pine' ? draw({ name: 'Emma' }) : id === 'paw' ? draw({ name: 'Blue' }) : m
   const stl = output(m, true),
     project = colorProject(m),
     zip = bySlot(m)
   const archive = unzipSync(project),
     xml = strFromU8(archive['3D/3dmodel.model'])
-  assert.equal(digest(stl), baseline[id].stl, id + ' STL')
-  assert.equal(digest(xml.match(/<mesh>.*?<\/mesh>/gs).join('')), baseline[id].meshes, id + ' 3MF')
+  assert.equal(digest(original === m ? stl : output(original, true)), baseline[id].stl, id + ' STL')
+  const legacyXML =
+    original === m ? xml : strFromU8(unzipSync(output(original, false))['3D/3dmodel.model'])
+  assert.equal(digest(legacyXML.match(/<mesh>.*?<\/mesh>/gs).join('')), baseline[id].meshes, id + ' 3MF')
   assert.deepEqual(m.palette, baseline[id].palette)
   for (const [ext, data] of Object.entries({ stl, zip, '3mf': project }))
     fs.writeFileSync('artifacts/' + id + '.' + ext, data)
@@ -81,3 +86,7 @@ assert.equal(fromHauler(ferry, saved).height, 52)
 assert.equal(fromHauler(ferry, saved).c3, '#443322')
 assert.equal(fromHauler(ferry, { vehicle: 'Cable ferry', height: 70 }).height, 45)
 assert.equal(fromHauler(ferry, { vehicle: 'Reeds Point Pub', returnTo: saved }).height, 52)
+
+assert.equal(pawPreferences({ name: 'Blue' }).name, 'James')
+assert.equal(pawPreferences({ name: 'Riley' }).name, 'Riley')
+assert.equal(pawPreferences({ name: 'Blue', sampleVersion: 2 }).name, 'Blue')

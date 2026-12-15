@@ -57,8 +57,7 @@ export function paint(canvas, model, x, y, zoom, showBed, closeUp, framing) {
     k =
       Math.min(
         (w * 0.82) / across,
-        Math.max(55, h - (model.vehicle === 'Ribbon Pine' ? (small ? 122 : 232) : small ? 95 : 195)) /
-          Math.max(down, 0.65 * model.height),
+        Math.max(55, h - (small ? 95 : 195)) / Math.max(down, 0.65 * model.height),
         9,
       ) *
       zoom *
