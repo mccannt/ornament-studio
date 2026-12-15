@@ -1,0 +1,60 @@
+{
+  "truck": {
+    "stl": "f9d76aad31194eac250c157d5744130bc80036f73013c75038bc239ad4c4fa68",
+    "meshes": "b9f1f6ea67999a30109e2cd1d2ee04adfec58b1875df2e1b35de755afead1f7d",
+    "palette": [
+      "#1D1D1D",
+      "#289214",
+      "#FD437F",
+      "#FEFEFE"
+    ]
+  },
+  "bus": {
+    "stl": "8e94350410f43a329fb75dc895cf44124e6bb1265ee90cf35d178a6bebe3b457",
+    "meshes": "b4ddf11ff1eec26551d4a06b4f813871f8fcce8ab5fea723eb5ef765d2e71572",
+    "palette": [
+      "#1D1D1D",
+      "#289214",
+      "#FFC329",
+      "#FEFEFE"
+    ]
+  },
+  "ferry": {
+    "stl": "c46cada72764e3bd52837456ed65f6bf7ce45c07b07450200d8caed0bdb5f6f1",
+    "meshes": "8cc82688cb87ca40c3c681aacaa08b6404bd63b2378b449629d49eafd430eaf5",
+    "palette": [
+      "#1D1D1D",
+      "#289214",
+      "#93253B",
+      "#FEFEFE"
+    ]
+  },
+  "pub": {
+    "stl": "3b05f2c807bed5f3176afb8461b70dcfd6864f6af055f5072cd151e170259671",
+    "meshes": "26f9d005d931555f76bf6f611c54166a03872b6425f37fab10e9377b57077748",
+    "palette": [
+      "#171717",
+      "#103FA4",
+      "#ED101A",
+      "#FFFFFF"
+    ]
+  },
+  "pine": {
+    "stl": "a4622ea16afe61dca865385c4acfcdc3362b887023b2ea9f33f584ac57ae96eb",
+    "meshes": "e30eea81f4554ef746faa5144f5d0dcfd6c423b7fdf1b44660c430970701eeae",
+    "palette": [
+      "#FFF1DA",
+      "#F19BA6",
+      "#E3AC50",
+      "#AF7252"
+    ]
+  },
+  "paw": {
+    "stl": "ddfe69a3338c30aa8ffeb0bb5f8043f27b1bc56a60676287c1e370fdd3923c17",
+    "meshes": "f8f96a5ea5a1cdac90eb07d75940f4e9b48262e714a90ff6a34a209d1701fa3a",
+    "palette": [
+      "#884800",
+      "#FFFFFF"
+    ]
+  }
+}

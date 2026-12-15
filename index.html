@@ -1,0 +1,62 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Ornament Studio · Design. Personalize. Print.</title><style>/* studio.css */</style>
+<script>
+let themePreference
+try{themePreference=localStorage.getItem('studio.theme')||localStorage.getItem('truckTheme')||localStorage.getItem('pineTheme')||localStorage.getItem('pawformTheme')}catch{}
+document.documentElement.classList.toggle('dark',themePreference?themePreference==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+</script>
+<header>
+<a href="#gallery" id=brand aria-label="Ornament Studio gallery"><div id=logo aria-hidden=true><svg viewBox="0 0 32 32">
+<path fill-rule="evenodd" d="M13 8a4.5 4.5 0 1 1 6 0h2v3a11 11 0 1 1-10 0V8zm3-1a2.3 2.3 0 1 0 0-4.6A2.3 2.3 0 0 0 16 7zm0 5q-1 7-8 8 7 1 8 8 1-7 8-8-7-1-8-8Z"/></svg></div><strong>Ornament Studio</strong></a>
+<a id=library href="#gallery" hidden><span data-i=LayoutGrid></span>Gallery</a>
+<button id=theme class="plain push" aria-label="Dark mode"></button>
+<button id=guide class=plain title="Print guide" data-i=BookOpen><span>Print guide</span></button>
+<button hidden class=primary id=export data-i=Download disabled>Export<span style="margin-left:-5px"> file</span></button></header>
+<div id=gallery>
+<div class=intro>
+<div class=kicker>Design. Personalize. Print.</div>
+<h1>Choose an ornament<svg aria-hidden=true width="42" height="43" viewBox="0 0 42 43" fill="currentColor"><path d="M14 5Q15 22 28 23Q15 24 14 41Q13 24 0 23Q13 22 14 5M32 0Q33 10 41 11Q33 12 32 22Q31 12 23 11Q31 10 32 0"/></svg></h1>
+</div>
+<div id=filters><nav id=categories aria-label="Ornament categories"></nav><select id=sort aria-label="Sort ornaments"><option value=featured>Featured</option><option value=recent>Recently opened</option><option value=alpha>Name A–Z</option></select></div>
+<div id=cards></div>
+<p id=empty role=status>Preparing your designs…</p>
+</div>
+<main hidden><section><canvas aria-label="3D ornament preview"></canvas>
+<div class=toolbar><div class=chip data-i=Box id=dimensions title="Switch millimeters and inches" role=button tabindex=0><span>Building preview…</span></div><div class="cluster push" id=views><button id=flip data-i=FlipVertical2 title="Show the bottom"></button><button id=cut data-i=Slice title="Cut in half for inspection"></button><button id=full data-i=Maximize title="Full screen"></button></div><div class=cluster><button id=undo title="Undo" data-i=Undo2></button><i></i><button id=redo title="Redo" data-i=Redo2></button></div></div>
+<div id=notice role=status></div>
+<div class=hint data-i=Mouse>Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
+<footer><button class=chip id=bedView data-i=Ruler><span>Close-up</span></button><div class=cluster><button title="Zoom out" id=minus data-i=Minus></button><span id=zoom>100%</span><button title="Zoom in" id=plus data-i=Plus></button></div><button class=chip title="Look straight down at the plate" aria-label="Top view" id=front data-i=Grid2x2>Top view</button><button class=chip title="Restore the angled bed view at 100% zoom" id=home data-i=RotateCcw>Reset view</button></footer>
+</section><aside><div class=row><h1 id=designTitle></h1><button id=reset class="push plain link" data-i=RotateCcw>Reset design</button></div>
+<button id=changeDesign class="plain link" data-i=LayoutGrid>Change ornament</button>
+<div class=group><h2 class=row data-i=Type>Personalization</h2>
+<div class=choices id=modes></div><div id=customize>
+<div id=monobox hidden><div class=choices id=styles></div><label class=field>Initials<input id=mono type=text maxlength=3></label><small id=tip></small><div id=gap></div></div>
+<div class=field id=namebox><div class=row><label for=name>Name</label><small class=push id=count></small></div><input id=name type=text maxlength=14 placeholder="Enter a name" autocomplete=off></div>
+<div class=field><div class=row><label for=type>Font</label><button class="plain push link" id=samples>Preview fonts</button></div><div class=row><select id=type></select><button class=icon data-i=Upload title="Upload a TTF, OTF or WOFF font" id=upload></button><input id=file type=file accept=".otf,.ttf,.woff" hidden></div></div>
+<div id=letter></div><small id=fitText role=status></small>
+</div>
+</div>
+<div id=pinePanel class=group hidden><h2 class=row data-i=Sparkles>Tree style</h2>
+<div class=pairs><div>Branches<div class=choices id=branches></div></div><div>Topper<div class=choices id=toppers></div></div></div>
+<label class="row field">Pearl ornaments<input class=push type=checkbox id=pearls></label></div>
+<div id=pawPanel class=group hidden><h2 class=row data-i=Sparkles>Decoration</h2><div class=choices id=decor></div>
+<label class="row field">Heart below name<input class=push id=heart type=checkbox></label></div>
+<div class=group><h2 class=row data-i=Palette>Filament colors</h2><div class=colors id=pawColors hidden></div><div class=colors id=colors></div>
+<details id=assign><summary>Assign slots by part<span class=push data-i=ChevronDown></span></summary><div id=parts></div></details></div>
+<details open><summary data-i=Ruler>Size &amp; layers<span class=push data-i=ChevronDown></span></summary><div id=sizing></div></details>
+<details open><summary data-i=CircleDot>Hanger<span class=push data-i=ChevronDown></span></summary><label id=pawLoop hidden class="row field">Include loop<input class=push type=checkbox id=loop></label><div id=loops class=choices></div><div id=holes></div></details>
+<div class=group><div class=field>
+<div class=row><label for=bed>Printer bed</label><label class="push row" style="font-size:13px">Show bed<input type=checkbox id=showBed checked autocomplete=off></label></div>
+<select id=bed aria-describedby=bedStatus>
+<option value=standard>Bambu P2S · P1S · X1 · A1 (256 × 256 mm)</option>
+<option value=mini>Bambu A1 mini (180 × 180 mm)</option>
+<option value=large>Bambu H2D · H2C (325 × 320 mm)</option>
+<option value=custom>Other printer (custom size)</option>
+</select>
+<div id=customBed hidden>
+<label>Width (mm)<input id=bedWidth type=number required min=1 max=5000 step=any inputmode=decimal></label>
+<label>Depth (mm)<input id=bedDepth type=number required min=1 max=5000 step=any inputmode=decimal></label>
+</div>
+<small id=bedStatus role=status></small>
+</div>
+<label class="row field">Display units<select id=unit><option>mm</option><option>inches</option></select></label></div>
+</aside></main><dialog><div class=row><h2 id=title></h2><button class="plain push" data-i=X title=Close id=close></button></div><div id=body></div></dialog>
