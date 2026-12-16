@@ -317,10 +317,10 @@ function refresh() {
       : 'Trim and lettering'
   if (team)
     Object.assign(keys, {
-      base: 'Backing, logo and ribbon',
-      truck: 'Trim and sparkles',
-      tree: 'Auvik arches',
-      detail: 'Logo background',
+      base: 'Laptop and wordmark',
+      truck: 'Gold lights',
+      tree: 'Frame, keys and arches',
+      detail: 'Screen, snow and lights',
     })
   for (const key in keys) $('pick' + key).parentElement.firstChild.textContent = keys[key]
   for (let [key, val] of Object.entries(s)) {

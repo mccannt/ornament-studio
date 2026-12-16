@@ -494,7 +494,7 @@ export function design(s, f, signFont, cut = false) {
     if (team) {
       const line = center(off(text, s.bold))
       const fit = Math.min(1, (40 * k) / line.w, (10.6 * k) / line.h)
-      text = move(scale(line.c, fit), 0, -54 * k)
+      text = move(scale(line.c, fit), 0, -59 * k)
     } else if (pub) {
       const line = center(off(scale(text, 1.06), s.bold))
       // Keep descenders and the black outline on the curved ribbon at every size.
@@ -581,13 +581,12 @@ export function design(s, f, signFont, cut = false) {
     })
   }
   if (team) {
-    add('base', 'Backing and ribbon', base, 0, 3)
-    add('base', 'Name banner', trim, 3, 1)
-    add('truck', 'Gold trim', truck, 3, 1)
-    add('detail', 'Logo background', detail, 3, 1)
+    add('base', 'Laptop backing', base, 0, 3)
+    add('truck', 'Gold lights', truck, 3, 1)
+    add('detail', 'Screen, snow and lights', detail, 3, 1)
+    add('tree', 'Frame and keys', ribs, 3, 1)
     add('tree', 'Auvik arches', tree, 4, 0.8)
     add('base', 'Auvik wordmark', ramp, 4, 0.8)
-    add('truck', 'Sparkles', ribs, 4, 0.8)
   } else {
     add('base', pub ? 'Outline and ferry' : ferry ? 'Outline and backing' : 'Base and tires', base, 0, 3)
     add('plate', 'Name plate', plate, 0, 4)
@@ -606,7 +605,7 @@ export function design(s, f, signFont, cut = false) {
     add('truck', 'Hull trim', trim, 4, 0.6)
     add('base', 'Name outline', outline, 4, 0.4)
   }
-  add('text', 'Name', text, pub ? 4.4 : 4, s.top)
+  add('text', 'Name', text, team ? 3 : pub ? 4.4 : 4, s.top)
   const bed = bedSize(s),
     bedError = !bed
       ? 'Enter bed dimensions from 1 to 5000 mm.'

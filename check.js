@@ -25,7 +25,9 @@ for (const { id, defaults: s } of designs) {
     xml = strFromU8(archive['3D/3dmodel.model'])
   if (id === 'auvik') {
     assert.deepEqual(m.palette, ['#381A3A', '#8F78FA', '#EFB947', '#FFFFFF'])
-    assert.equal(m.parts.length, 8)
+    assert.equal(m.parts.length, 7)
+    assert(m.parts.some((p) => p.title === 'Frame and keys'))
+    assert.equal(m.parts.find((p) => p.key === 'text').z, 3)
     for (const height of [45, 84, 110])
       for (const loop of ['Ribbon', 'Ornament', 'None'])
         for (const push of [-3, 0, 3]) {
@@ -36,7 +38,7 @@ for (const { id, defaults: s } of designs) {
             points.every(
               ([x, y]) =>
                 Math.abs(x) <= (20.01 * height) / 70 &&
-                Math.abs(y + (54 * height) / 70) <= (5.31 * height) / 70,
+                Math.abs(y + (59 * height) / 70) <= (5.31 * height) / 70,
             ),
           )
         }

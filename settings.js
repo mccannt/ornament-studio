@@ -156,7 +156,7 @@ export const designs = [
   },
   {
     id: 'auvik',
-    title: 'Auvik',
+    title: 'Auvik Laptop',
     category: 'Business',
     tint: '#e5dffa',
     defaults: {
