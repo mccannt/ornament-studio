@@ -10,6 +10,7 @@
 | [School Bus](https://mccannt.github.io/ornament-studio/#bus) | Names and monograms fit on the yellow panel. None restores the SCHOOL BUS lettering. |
 | [Cable Ferry](https://mccannt.github.io/ornament-studio/#ferry) | The name fits on the hull. The raised ramps share their own filament assignment. |
 | [Reeds Point Pub](https://mccannt.github.io/ornament-studio/#pub) | Customize the bottom ribbon while the pub name stays fixed. Four slots cover the entire design. |
+| [Auvik](https://mccannt.github.io/ornament-studio/#auvik) | The wordmark and arches stay fixed. Put a name or monogram on the ribbon, or choose None to leave it blank. Four slots cover plum, lavender, gold and white. |
 
 ## Editing
 

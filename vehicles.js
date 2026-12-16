@@ -1,3 +1,4 @@
+import { auvikArt } from './auvik'
 import { bedSize } from './settings'
 import {
   own,
@@ -429,28 +430,31 @@ function drawPub(font) {
 }
 export function design(s, f, signFont, cut = false) {
   clear()
-  const pub = s.vehicle === 'Reeds Point Pub',
+  const team = s.vehicle === 'Auvik',
+    pub = s.vehicle === 'Reeds Point Pub',
     ferry = s.vehicle === 'Cable ferry',
     bus = s.vehicle === 'School bus'
-  const art = pub
-    ? (pubArt ??= drawPub(signFont))
-    : ferry
-      ? (ferryArt ??= drawFerry())
-      : bus
-        ? (busArt ??= drawBus())
-        : (truckArt ??= drawTruck(signFont))
+  const art = team
+    ? auvikArt()
+    : pub
+      ? (pubArt ??= drawPub(signFont))
+      : ferry
+        ? (ferryArt ??= drawFerry())
+        : bus
+          ? (busArt ??= drawBus())
+          : (truckArt ??= drawTruck(signFont))
   let k = s.height / 70,
     hole
   let [base, truck, tree, detail, ramp, ribs, trim] = art.map((p) => scale(cross(p), k))
   if (s.loop != 'None') {
     let ribbon = s.loop == 'Ribbon',
       r = ribbon ? 5.5 : 3.5,
-      x = (pub ? 0 : ferry ? 90 : 55) * k,
+      x = (team || pub ? 0 : ferry ? 90 : 55) * k,
       y = (pub ? 4.5 * k : 0) - (r - 1.6 + s.push)
     let tab = disk(x, y, r)
     hole = disk(x, y, ribbon ? 2.5 : 1.5)
     // Carry the loop into the sloping crown even at maximum pull-out.
-    if (bus || ferry || pub) {
+    if (bus || ferry || pub || team) {
       const w = r - 0.5
       tab = union(tab, path(x - w, y, [x + w, y], [x + w, 9 * k], [x - w, 9 * k]))
     }
@@ -487,7 +491,11 @@ export function design(s, f, signFont, cut = false) {
       m = center(union(...items))
       text = m.c
     } else text = scale(m.c, Math.min((ferry ? 55 : 38) / m.w, 10 / m.h) * k * factor)
-    if (pub) {
+    if (team) {
+      const line = center(off(text, s.bold))
+      const fit = Math.min(1, (40 * k) / line.w, (10.6 * k) / line.h)
+      text = move(scale(line.c, fit), 0, -54 * k)
+    } else if (pub) {
       const line = center(off(scale(text, 1.06), s.bold))
       // Keep descenders and the black outline on the curved ribbon at every size.
       const safe = off(truck, -0.32 * k)
@@ -544,7 +552,7 @@ export function design(s, f, signFont, cut = false) {
     .sort((a, b) => b.area() - a.area())
   if (islands.length > 1)
     warn =
-      bus || ferry || pub
+      bus || ferry || pub || team
         ? 'Loose pieces in red. Tuck in the hanger.'
         : 'Loose pieces in red. Move the name closer, widen the plate or tuck in the hanger.'
   const {
@@ -572,22 +580,32 @@ export function design(s, f, signFont, cut = false) {
       paths: move(c, -(a + x) / 2, 0).toPolygons(),
     })
   }
-  add('base', pub ? 'Outline and ferry' : ferry ? 'Outline and backing' : 'Base and tires', base, 0, 3)
-  add('plate', 'Name plate', plate, 0, 4)
-  add('truck', pub ? 'Bow and ribbon' : s.vehicle, truck, 3, 1)
-  if (!pub) add('ramp', 'Loading ramps', ramp, 3, 1)
-  add('tree', pub ? 'Oval and banner' : ferry ? 'Wreath' : 'Tree', tree, 3, 1)
-  add(
-    'detail',
-    pub ? 'Background and border' : ferry ? 'Wheelhouse and rails' : 'Trim and lettering',
-    detail,
-    3,
-    1,
-  )
-  if (pub) add('detail', 'Reeds Point Pub', ramp, 4, 0.6)
-  add('ramp', 'Ramp ribs', ribs, 4, 0.6)
-  add('truck', 'Hull trim', trim, 4, 0.6)
-  add('base', 'Name outline', outline, 4, 0.4)
+  if (team) {
+    add('base', 'Backing and ribbon', base, 0, 3)
+    add('base', 'Name banner', trim, 3, 1)
+    add('truck', 'Gold trim', truck, 3, 1)
+    add('detail', 'Logo background', detail, 3, 1)
+    add('tree', 'Auvik arches', tree, 4, 0.8)
+    add('base', 'Auvik wordmark', ramp, 4, 0.8)
+    add('truck', 'Sparkles', ribs, 4, 0.8)
+  } else {
+    add('base', pub ? 'Outline and ferry' : ferry ? 'Outline and backing' : 'Base and tires', base, 0, 3)
+    add('plate', 'Name plate', plate, 0, 4)
+    add('truck', pub ? 'Bow and ribbon' : s.vehicle, truck, 3, 1)
+    if (!pub) add('ramp', 'Loading ramps', ramp, 3, 1)
+    add('tree', pub ? 'Oval and banner' : ferry ? 'Wreath' : 'Tree', tree, 3, 1)
+    add(
+      'detail',
+      pub ? 'Background and border' : ferry ? 'Wheelhouse and rails' : 'Trim and lettering',
+      detail,
+      3,
+      1,
+    )
+    if (pub) add('detail', 'Reeds Point Pub', ramp, 4, 0.6)
+    add('ramp', 'Ramp ribs', ribs, 4, 0.6)
+    add('truck', 'Hull trim', trim, 4, 0.6)
+    add('base', 'Name outline', outline, 4, 0.4)
+  }
   add('text', 'Name', text, pub ? 4.4 : 4, s.top)
   const bed = bedSize(s),
     bedError = !bed

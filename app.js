@@ -202,7 +202,7 @@ function picker(key) {
     return
   }
   modal(keys[key], '<p>Choose a filament slot</p><div id=slots class=colors></div>')
-  for (let i = 1; i <= (s.vehicle === 'Reeds Point Pub' ? 4 : 6); i++) {
+  for (let i = 1; i <= (['Reeds Point Pub', 'Auvik'].includes(s.vehicle) ? 4 : 6); i++) {
     let b = document.createElement('button')
     b.className = 'color' + (s[key] == i ? ' active' : '')
     b.innerHTML = '<span style="background:' + s['c' + i] + '"></span>Slot ' + i
@@ -285,9 +285,10 @@ function configure() {
 }
 function refresh() {
   const ferry = s.vehicle === 'Cable ferry',
-    pub = s.vehicle === 'Reeds Point Pub'
-  $('colors').classList.toggle('four', pub)
-  for (const id of ['c5', 'c6']) $(id).parentElement.hidden = pub
+    pub = s.vehicle === 'Reeds Point Pub',
+    team = current.id === 'auvik'
+  $('colors').classList.toggle('four', pub || team)
+  for (const id of ['c5', 'c6']) $(id).parentElement.hidden = pub || team
   for (const id of ['dx', 'dy']) $(id).parentElement.hidden = !pine && s.vehicle !== 'Truck'
   for (const id of ['margin', 'pickplate']) $(id).parentElement.hidden = s.vehicle !== 'Truck'
   $('pickramp').parentElement.hidden = !ferry
@@ -314,6 +315,13 @@ function refresh() {
     : ferry
       ? 'Wheelhouse and rails'
       : 'Trim and lettering'
+  if (team)
+    Object.assign(keys, {
+      base: 'Backing, logo and ribbon',
+      truck: 'Trim and sparkles',
+      tree: 'Auvik arches',
+      detail: 'Logo background',
+    })
   for (const key in keys) $('pick' + key).parentElement.firstChild.textContent = keys[key]
   for (let [key, val] of Object.entries(s)) {
     let el = $(key)

@@ -23,11 +23,34 @@ for (const { id, defaults: s } of designs) {
     zip = bySlot(m)
   const archive = unzipSync(project),
     xml = strFromU8(archive['3D/3dmodel.model'])
-  assert.equal(digest(original === m ? stl : output(original, true)), baseline[id].stl, id + ' STL')
-  const legacyXML =
-    original === m ? xml : strFromU8(unzipSync(output(original, false))['3D/3dmodel.model'])
-  assert.equal(digest(legacyXML.match(/<mesh>.*?<\/mesh>/gs).join('')), baseline[id].meshes, id + ' 3MF')
-  assert.deepEqual(m.palette, baseline[id].palette)
+  if (id === 'auvik') {
+    assert.deepEqual(m.palette, ['#381A3A', '#8F78FA', '#EFB947', '#FFFFFF'])
+    assert.equal(m.parts.length, 8)
+    for (const height of [45, 84, 110])
+      for (const loop of ['Ribbon', 'Ornament', 'None'])
+        for (const push of [-3, 0, 3]) {
+          const variant = draw({ height, loop, push, name: 'ChristopherLee', size: 150, bold: 0.6 })
+          assert(!variant.warn)
+          const points = variant.parts.find((p) => p.key === 'text').paths.flat()
+          assert(
+            points.every(
+              ([x, y]) =>
+                Math.abs(x) <= (20.01 * height) / 70 &&
+                Math.abs(y + (54 * height) / 70) <= (5.31 * height) / 70,
+            ),
+          )
+        }
+  } else {
+    assert.equal(digest(original === m ? stl : output(original, true)), baseline[id].stl, id + ' STL')
+    const legacyXML =
+      original === m ? xml : strFromU8(unzipSync(output(original, false))['3D/3dmodel.model'])
+    assert.equal(
+      digest(legacyXML.match(/<mesh>.*?<\/mesh>/gs).join('')),
+      baseline[id].meshes,
+      id + ' 3MF',
+    )
+    assert.deepEqual(m.palette, baseline[id].palette)
+  }
   for (const [ext, data] of Object.entries({ stl, zip, '3mf': project }))
     fs.writeFileSync('artifacts/' + id + '.' + ext, data)
   const config = JSON.parse(strFromU8(archive['Metadata/project_settings.config']))
@@ -66,7 +89,7 @@ for (const { id, defaults: s } of designs) {
     for (const style of ['Classic', 'Block', 'Single'])
       assert(output(draw({ mode: 'Monogram', style }), true).length > 84)
   }
-  console.log(id, 'matched original mesh, STL and palette, all export checks passed')
+  console.log(id, 'geometry, palette and export checks passed')
 }
 for (const type of fonts.keys()) {
   for (const { defaults: s } of designs) {
@@ -74,7 +97,7 @@ for (const type of fonts.keys()) {
     assert(m.parts.length > 1 && !m.bedError, type)
   }
 }
-console.log('46 fonts across six designs passed')
+console.log('46 fonts across seven designs passed')
 
 const ferry = designs.find((d) => d.id === 'ferry')
 const saved = {

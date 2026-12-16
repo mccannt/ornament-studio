@@ -154,12 +154,27 @@ export const designs = [
       c4: '#ffffff',
     },
   },
+  {
+    id: 'auvik',
+    title: 'Auvik',
+    category: 'Business',
+    tint: '#e5dffa',
+    defaults: {
+      ...hauler,
+      vehicle: 'Auvik',
+      height: 84,
+      c1: '#381a3a',
+      c2: '#8f78fa',
+      c3: '#efb947',
+      c4: '#ffffff',
+    },
+  },
 ]
 
 // Each design has its own state. Decode the older vehicle switcher's
 // shared settings once, including colours for vehicles that weren't active.
 export function fromHauler(d, prefs) {
-  if (!prefs) return null
+  if (!prefs || d.id === 'auvik') return null
   const vehicle = d.defaults.vehicle
   const prior = prefs.vehicle || 'Truck'
   const pub = 'Reeds Point Pub'
